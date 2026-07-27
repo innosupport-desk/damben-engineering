@@ -130,3 +130,89 @@ export const WHY_POINTS = [
   "Quality workmanship",
   "Customer satisfaction",
 ];
+
+export type FloorPlanRoom = { name: string; dims: string; area: string };
+
+export const FLOOR_PLANS: {
+  id: string;
+  title: string;
+  subtitle: string;
+  beds: number;
+  baths: number;
+  area: string;
+  footprint: string;
+  scale: string;
+  ceilingHeight?: string;
+  highlights: string[];
+  rooms: FloorPlanRoom[];
+  notes?: string[];
+}[] = [
+  {
+    id: "modern-4bed-135",
+    title: "Modern 4-Bedroom Apartment",
+    subtitle: "Executive family version",
+    beds: 4,
+    baths: 3,
+    area: "135.0 m²",
+    footprint: "13.50m × 10.00m",
+    scale: "1:100",
+    ceilingHeight: "2.7m",
+    highlights: [
+      "Master bedroom with private ensuite",
+      "Bedrooms 2–4 each fitted with a wardrobe",
+      "Two additional shared bathrooms",
+      "Separate kitchen with dedicated laundry",
+      "Living & dining opening to a full-width balcony",
+    ],
+    rooms: [
+      { name: "Bedroom 1 (Master)", dims: "3.6 × 3.4m", area: "12.2 m²" },
+      { name: "Bedroom 2", dims: "3.2 × 3.4m", area: "10.9 m²" },
+      { name: "Bedroom 3", dims: "3.2 × 3.2m", area: "10.2 m²" },
+      { name: "Bedroom 4", dims: "3.0 × 3.2m", area: "9.6 m²" },
+      { name: "Ensuite", dims: "1.8 × 2.4m", area: "4.3 m²" },
+      { name: "Bath 2", dims: "1.8 × 2.2m", area: "4.0 m²" },
+      { name: "Bath 3", dims: "1.8 × 2.2m", area: "4.0 m²" },
+      { name: "Living Room", dims: "3.6 × 4.2m", area: "15.1 m²" },
+      { name: "Dining", dims: "3.2 × 3.2m", area: "10.2 m²" },
+      { name: "Kitchen", dims: "3.2 × 3.0m", area: "9.6 m²" },
+      { name: "Laundry", dims: "1.5 × 1.6m", area: "2.4 m²" },
+      { name: "Balcony", dims: "5.8 × 1.8m", area: "10.4 m²" },
+    ],
+    notes: [
+      "All ceiling heights 2.7m.",
+      "Floors: timber / tiles as noted.",
+      "Windows: aluminium frame, double glazed.",
+    ],
+  },
+  {
+    id: "modern-3bed-95",
+    title: "Modern 3-Bedroom Apartment",
+    subtitle: "Ideal for a standard family plot",
+    beds: 3,
+    baths: 2,
+    area: "95.0 m²",
+    footprint: "11.80m × 9.60m",
+    scale: "1:100",
+    highlights: [
+      "Master bedroom with private ensuite and walk-in wardrobe",
+      "Bedrooms 2 & 3 share Bathroom 2",
+      "Open-plan living & dining flowing to a large balcony",
+      "Enclosed kitchen, separate from the living area",
+      "Central hallway entry keeps the bedroom wing private",
+    ],
+    rooms: [
+      { name: "Bedroom 1 (Master)", dims: "3.6 × 3.2m", area: "11.5 m²" },
+      { name: "Bedroom 2", dims: "3.2 × 3.0m", area: "9.6 m²" },
+      { name: "Bedroom 3", dims: "3.2 × 3.0m", area: "9.6 m²" },
+      { name: "Bathroom 2", dims: "1.8 × 2.0m", area: "3.6 m²" },
+      { name: "Living Room", dims: "4.0 × 3.8m", area: "15.2 m²" },
+      { name: "Dining Area", dims: "3.0 × 2.8m", area: "8.4 m²" },
+      { name: "Kitchen", dims: "2.6 × 2.6m", area: "6.8 m²" },
+      { name: "Balcony", dims: "1.4 × 5.6m", area: "7.8 m²" },
+    ],
+    notes: [
+      "Bathroom 1 is a private ensuite off the master bedroom (WC, 0.9 × 0.9m shower, basin/vanity) — not separately dimensioned on the source plan.",
+      "Hallway 1.2m wide. Master wardrobe/closet 2.4m, Bedroom 3 wardrobe 1.8m.",
+    ],
+  },
+];

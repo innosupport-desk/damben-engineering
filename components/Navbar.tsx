@@ -99,39 +99,35 @@ export default function Navbar() {
         {open && (
           <motion.nav
             aria-label="Mobile navigation"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="lg:hidden fixed inset-0 z-[105] bg-navy-deep/[0.97] backdrop-blur-md flex flex-col items-center justify-center gap-6"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="lg:hidden absolute top-full inset-x-0 z-[105] bg-navy-deep border-t border-white/10 shadow-xl max-h-[calc(100vh-4rem)] overflow-y-auto"
           >
-            {NAV_LINKS.map((l, i) => (
-              <motion.div
-                key={l.href}
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.05 * i }}
-              >
+            <div className="flex flex-col divide-y divide-white/10">
+              {NAV_LINKS.map((l) => (
                 <Link
+                  key={l.href}
                   href={l.href}
-                  className="text-white text-xl font-medium hover:text-gold-soft transition-colors"
+                  className={`px-6 py-3 text-[0.95rem] font-medium transition-colors ${
+                    pathname === l.href
+                      ? "text-gold-soft"
+                      : "text-white/85 hover:text-gold-soft"
+                  }`}
                 >
                   {l.label}
                 </Link>
-              </motion.div>
-            ))}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.05 * NAV_LINKS.length }}
-            >
+              ))}
+            </div>
+            <div className="px-6 py-4">
               <Link
                 href="/quote"
-                className="bg-gold text-navy-deep font-semibold px-7 py-3 rounded-lg inline-block"
+                className="block text-center bg-gold text-navy-deep font-semibold text-sm px-5 py-2.5 rounded-lg"
               >
                 Request a Quote
               </Link>
-            </motion.div>
+            </div>
           </motion.nav>
         )}
       </AnimatePresence>
