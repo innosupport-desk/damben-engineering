@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply font-body text-navy bg-white antialiased;
+}
+
+@layer components {
+  .container-site {
+    @apply w-[92%] max-w-[1180px] mx-auto;
+  }
+  .eyebrow {
+    @apply font-mono text-[0.78rem] tracking-[0.18em] uppercase text-gold flex items-center gap-3 mb-4;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply w-[26px] h-px bg-gold;
+  }
+  .section {
+    @apply py-16 md:py-24 lg:py-28;
+  }
+  .h-section {
+    @apply font-display font-extrabold leading-[1.08] tracking-tight text-3xl sm:text-4xl lg:text-[2.7rem];
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2.5 font-semibold text-[0.98rem] px-6 py-3.5 sm:px-7 rounded-[10px] transition-all duration-200;
+  }
+  .btn-gold {
+    @apply btn bg-gold text-navy-deep shadow-[0_10px_30px_rgba(199,154,59,0.28)] hover:bg-gold-soft hover:-translate-y-0.5;
+  }
+  .btn-ghost {
+    @apply btn border border-white/30 text-white hover:border-gold-soft hover:text-gold-soft hover:-translate-y-0.5;
+  }
+  .card {
+    @apply bg-white border border-navy/10 rounded-card;
+  }
+  .grid-overlay {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+}
+
+:focus-visible {
+  @apply outline outline-2 outline-gold outline-offset-2 rounded;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
